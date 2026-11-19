@@ -20,7 +20,7 @@ header('X-Robots-Tag: index, follow');
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=4">
+    <link rel="stylesheet" href="index.css?v=11">
 </head>
 <body>
     <header class="site-header">
@@ -30,9 +30,9 @@ header('X-Robots-Tag: index, follow');
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="#home" aria-current="page">Home</a>
             <a href="about.php">About</a>
-            <a href="#services">Services</a>
+            <a href="services.php">Services</a>
             <a href="pricing.php">Pricing</a>
-            <a href="#contact">Contact</a>
+            <a href="contact.php">Contact</a>
             <a class="nav-cta" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -45,7 +45,7 @@ header('X-Robots-Tag: index, follow');
                 <p class="hero-description">Reliable cleaning for homes, offices, and short-term rentals. Tell us what you need and we’ll help plan the right clean.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
-                    <a class="text-link" href="#services">Explore our services <span aria-hidden="true">↓</span></a>
+                    <a class="text-link" href="services.php">Explore our services <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="hero-art">
@@ -228,22 +228,22 @@ header('X-Robots-Tag: index, follow');
             <a class="text-link home-faq-pricing" href="pricing.php">See how estimates work <span aria-hidden="true">↗</span></a>
         </section>
 
-        <section class="content-contact home-contact page-shell" id="contact" aria-labelledby="home-contact-heading">
+        <section class="content-contact home-contact page-shell" aria-labelledby="home-contact-heading">
             <div>
                 <div class="eyebrow">Serving Ottawa and Gatineau · available 24/7</div>
                 <h2 id="home-contact-heading">Let’s talk about<br>your cleaning needs.</h2>
-                <p>Call or email Bexxy Care and Clean with a question, or send a booking request with details about your space.</p>
+                <p>Call or email with a question, or visit our contact page for all the details.</p>
                 <div class="home-contact-links">
                     <a href="tel:+16137102787" aria-label="Call Bexxy Care and Clean at 613-710-2787">613-710-2787</a>
                     <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
                 </div>
             </div>
-            <a class="button button-dark" href="booking.php">Request a cleaning <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark" href="contact.php">Contact Bexxy <span aria-hidden="true">↗</span></a>
         </section>
 
     </main>
 
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer">
         <div class="footer-content page-shell">
             <div class="footer-intro">
                 <a class="brand footer-brand" href="#home" aria-label="Bexxy Care and Clean home"><img src="image/download.png" alt="" width="480" height="140"></a>
@@ -266,7 +266,7 @@ header('X-Robots-Tag: index, follow');
             <a href="privacy.php">Privacy notice</a>
         </div>
     </footer>
-    <script src="navigation.js" defer></script>
-    <script src="language.js?v=5" defer></script>
+    <script src="navigation.js?v=5" defer></script>
+    <script src="language.js?v=7" defer></script>
 </body>
 </html>

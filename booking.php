@@ -244,7 +244,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=10">
 </head>
 <body>
     <header class="site-header">
@@ -254,9 +254,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="index.php">Home</a>
             <a href="about.php">About</a>
-            <a href="index.php#services">Services</a>
+            <a href="services.php">Services</a>
             <a href="pricing.php">Pricing</a>
-            <a href="index.php#contact">Contact</a>
+            <a href="contact.php">Contact</a>
             <a class="nav-cta" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -346,14 +346,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 </div>
             </section>
-            <section class="price-estimate" aria-labelledby="estimate-heading" aria-live="polite">
-                <div>
-                    <h2 id="estimate-heading">Estimated total</h2>
-                    <p id="estimate-value">Select a service, duration, and team size to see an estimate.</p>
-                </div>
-                <p class="estimate-note">Rates are per cleaner-hour. The estimate uses your selected duration and team size; extras are quoted separately. Bexxy will confirm the final price and availability before the appointment is booked.</p>
-            </section>
-
             <fieldset class="booking-group extras-group">
                 <legend class="booking-group-heading">
                     <span>02</span>
@@ -414,50 +406,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <script>
         const serviceSelect = document.querySelector("#service-type");
-        const estimatedHours = document.querySelector("#estimated-hours");
-        const cleanerCount = document.querySelector("#cleaner-count");
-        const estimateValue = document.querySelector("#estimate-value");
         const requestedService = new URLSearchParams(window.location.search).get("service");
         const serviceOptions = {
             <?php foreach ($service_options as $slug => $label): ?>
                 <?= json_encode($slug) ?>: <?= json_encode($label, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
             <?php endforeach; ?>
         };
-        const pricing = <?= json_encode($pricing, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;
-
-        function updateEstimate() {
-            if (!estimateValue) {
-                return;
-            }
-
-            const service = pricing.services[serviceSelect.value];
-            const hours = Number.parseFloat(estimatedHours.value);
-            const cleaners = Number.parseInt(cleanerCount.value, 10);
-            if (
-                !service
-                || !Number.isFinite(hours)
-                || hours < 0.5
-                || hours > 24
-                || !Number.isInteger(hours * 2)
-                || !Number.isInteger(cleaners)
-                || cleaners < 1
-                || cleaners > 10
-            ) {
-                estimateValue.textContent = "Select a service, duration, and team size to see an estimate.";
-                return;
-            }
-
-            const total = service.per_hour * hours * cleaners;
-            estimateValue.textContent = `${pricing.currency_label} ${new Intl.NumberFormat("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(total)}`;
-        }
 
         if (requestedService && serviceOptions[requestedService] && !serviceSelect.value) {
             serviceSelect.value = serviceOptions[requestedService];
         }
-        serviceSelect.addEventListener("change", updateEstimate);
-        estimatedHours.addEventListener("input", updateEstimate);
-        cleanerCount.addEventListener("input", updateEstimate);
-        updateEstimate();
 
         const today = new Date();
         today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -468,7 +426,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             console.error("Could not read the saved language preference.", error);
         }
     </script>
-    <script src="navigation.js" defer></script>
-    <script src="language.js?v=5" defer></script>
+    <script src="navigation.js?v=5" defer></script>
+    <script src="language.js?v=7" defer></script>
 </body>
 </html>

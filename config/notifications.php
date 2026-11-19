@@ -3,7 +3,13 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/security.php';
 
-function send_booking_email(string $recipient, string $subject, string $message, string $from_email): bool
+function send_plain_text_email(
+    string $recipient,
+    string $subject,
+    string $message,
+    string $from_email,
+    ?string $reply_to = null
+): bool
 {
     $headers = [
         'From: Bexxy Care and Clean <' . $from_email . '>',
@@ -11,6 +17,9 @@ function send_booking_email(string $recipient, string $subject, string $message,
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: 8bit',
     ];
+    if ($reply_to !== null && filter_var($reply_to, FILTER_VALIDATE_EMAIL)) {
+        $headers[] = 'Reply-To: ' . $reply_to;
+    }
 
     set_error_handler(
         static function (int $severity, string $message, string $file, int $line): void {
@@ -22,17 +31,68 @@ function send_booking_email(string $recipient, string $subject, string $message,
     try {
         $sent = mail($recipient, $subject, $message, implode("\r\n", $headers));
     } catch (ErrorException $exception) {
-        error_log('Bexxy booking email transport error: ' . $exception->getMessage());
+        error_log('Bexxy email transport error: ' . $exception->getMessage());
         return false;
     } finally {
         restore_error_handler();
     }
 
     if (!$sent) {
-        error_log('Bexxy booking email transport returned failure.');
+        error_log('Bexxy email transport returned failure.');
     }
 
     return $sent;
+}
+
+function send_booking_email(string $recipient, string $subject, string $message, string $from_email): bool
+{
+    return send_plain_text_email($recipient, $subject, $message, $from_email);
+}
+
+function send_contact_notification(
+    string $name,
+    string $email,
+    string $phone,
+    string $subject,
+    string $message
+): bool {
+    try {
+        $config = private_config();
+    } catch (RuntimeException $exception) {
+        error_log('Bexxy contact email configuration error: ' . $exception->getMessage());
+        return false;
+    }
+
+    $settings = $config['notifications'] ?? null;
+    if (!is_array($settings)) {
+        error_log('Bexxy contact email configuration is missing notification settings.');
+        return false;
+    }
+
+    $from_email = $settings['from_email'] ?? '';
+    $admin_email = $settings['admin_email'] ?? '';
+    if (!is_string($from_email) || !filter_var($from_email, FILTER_VALIDATE_EMAIL)) {
+        error_log('Bexxy contact email configuration has an invalid sender address.');
+        return false;
+    }
+    if (!is_string($admin_email) || !filter_var($admin_email, FILTER_VALIDATE_EMAIL)) {
+        error_log('Bexxy contact email configuration has an invalid admin address.');
+        return false;
+    }
+
+    $body = "Name: " . $name . "\n"
+        . "Email: " . $email . "\n"
+        . "Phone: " . ($phone !== '' ? $phone : 'Not provided') . "\n"
+        . "Subject: " . ($subject !== '' ? $subject : 'Not provided') . "\n\n"
+        . "Message:\n" . $message;
+
+    return send_plain_text_email(
+        $admin_email,
+        'New website contact message',
+        $body,
+        $from_email,
+        $email
+    );
 }
 
 function send_booking_notifications(array $booking, string $language): array

@@ -1,0 +1,81 @@
+Image credits and bilingual alt text
+====================================
+
+The photos below are from Pexels and are covered by the Pexels license:
+https://www.pexels.com/license/
+Attribution is not required by that license; creators are credited here.
+Do not present stock models as Bexxy employees or imply that they endorse Bexxy.
+All downloaded photos were converted to WebP and constrained to a maximum width
+of 1600 pixels. The existing hero photo, image/bexxy-room.png, was retained.
+
+home-cleaning.webp
+Photographer: Helena Lopes
+Source: https://www.pexels.com/photo/woman-cleaning-the-living-room-27176673/
+Alt EN: A cleaner vacuuming a sofa in a lived-in living room.
+Alt FR: Une personne passe l'aspirateur près d'un canapé dans un salon habité.
+
+bright-living-room.webp
+Photographer: Max Vakhtbovych
+Source: https://www.pexels.com/photo/an-interior-of-a-living-room-8089172/
+Alt EN: A bright, tidy living room with a soft grey sofa and indoor plants.
+Alt FR: Un salon lumineux et rangé avec un canapé gris clair et des plantes.
+
+office-cleaning.webp
+Photographer: Ron Lach
+Source: https://www.pexels.com/photo/man-cleaning-desk-10567271/
+Alt EN: A person wiping down an office desk with a cleaning cloth.
+Alt FR: Une personne essuie un bureau avec un chiffon de nettoyage.
+
+modern-office.webp
+Photographer: Max Vakhtbovych
+Source: https://www.pexels.com/photo/open-space-office-with-tables-6794970/
+Alt EN: A bright, modern open-plan office with desks and blue chairs.
+Alt FR: Un bureau moderne et lumineux avec des postes de travail et des chaises bleues.
+
+move-out.webp
+Photographer: RDNE Stock project
+Source: https://www.pexels.com/photo/light-man-couple-people-7464682/
+Alt EN: A mover carries a box through a bright, mostly empty apartment.
+Alt FR: Une personne transporte un carton dans un appartement lumineux presque vide.
+
+rental-bed.webp
+Photographer: JAY CEE
+Source: https://www.pexels.com/photo/fresh-towels-on-the-bed-in-a-hotel-room-18071807/
+Alt EN: A neatly made blue-and-white guest bed with fresh towels.
+Alt FR: Un lit d'invité bleu et blanc soigneusement préparé avec des serviettes propres.
+
+gloves-spray.webp
+Photographer: SHVETS production
+Source: https://www.pexels.com/photo/cleaning-products-placed-on-table-against-armchair-in-living-room-7513111/
+Alt EN: Yellow cleaning gloves and supplies arranged beside an armchair.
+Alt FR: Des gants de nettoyage jaunes et des produits posés près d'un fauteuil.
+
+mop-floor.webp
+Photographer: Polina Tankilevitch
+Source: https://www.pexels.com/photo/a-person-cleaning-the-floor-with-a-mop-4440568/
+Alt EN: A mop being used on a wooden floor in a bright room.
+Alt FR: Une serpillière nettoie un plancher de bois dans une pièce lumineuse.
+
+folded-towels.webp
+Photographer: ROMAN ODINTSOV
+Source: https://www.pexels.com/photo/white-towels-on-white-table-7691101/
+Alt EN: A stack of neatly folded white towels.
+Alt FR: Une pile de serviettes blanches soigneusement pliées.
+
+cleaning-team.webp
+Photographer: Liliana Drew
+Source: https://www.pexels.com/photo/cleaners-wearing-uniforms-9462188/
+Alt EN: Two cleaning professionals in dark uniforms smiling while they work.
+Alt FR: Deux professionnelles du nettoyage en uniforme foncé sourient pendant leur travail.
+
+room-before.webp
+Photographer: Anna Avilova
+Source: https://www.pexels.com/photo/person-holding-brown-wooden-stick-4684383/
+Alt EN: A person sweeps gold confetti scattered across a wooden floor.
+Alt FR: Une personne balaie des confettis dorés éparpillés sur un plancher de bois.
+
+room-after.webp
+Photographer: Anna Avilova
+Source: https://www.pexels.com/photo/woman-in-gray-dress-standing-on-brown-wooden-floor-4684372/
+Alt EN: The same room after some confetti has been swept into a dustpan.
+Alt FR: La même pièce après qu'une partie des confettis a été balayée vers une pelle.
