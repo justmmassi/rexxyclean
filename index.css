@@ -3926,3 +3926,40 @@ h3 {
         transition: none !important;
     }
 }
+
+@media (max-width: 640px) {
+    .page-shell,
+    .site-header {
+        width: calc(100% - 32px);
+    }
+
+    .page-shell,
+    main,
+    section,
+    article,
+    form {
+        min-width: 0;
+    }
+
+    img,
+    video,
+    iframe {
+        max-width: 100%;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea,
+    .admin-filter select,
+    .admin-status-form select,
+    .admin-status-form textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    .footer-column a,
+    .content-page a,
+    .admin-page a {
+        overflow-wrap: anywhere;
+    }
+}
