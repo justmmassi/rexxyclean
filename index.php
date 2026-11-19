@@ -64,11 +64,21 @@ header('X-Robots-Tag: index, follow');
             </div>
         </section>
 
-        <section class="trust-bar page-shell" aria-label="Our promises">
-            <p>Fast, flexible service.<br><strong>Available 24 hours a day, seven days a week.</strong></p>
-            <div class="trust-item"><span aria-hidden="true">✓</span> Ottawa &amp; Gatineau</div>
-            <div class="trust-item"><span aria-hidden="true">7</span> Days a week</div>
-            <div class="trust-item"><span aria-hidden="true">✓</span> Homes and businesses</div>
+        <section class="trust-bar" aria-label="Our promises" tabindex="0">
+            <div class="trust-track">
+                <div class="trust-copy">
+                    <div class="trust-entry trust-promise"><p>Fast, flexible service.<br><strong>Available 24 hours a day, seven days a week.</strong></p></div>
+                    <div class="trust-entry"><div class="trust-item"><span aria-hidden="true">✓</span> Ottawa &amp; Gatineau</div></div>
+                    <div class="trust-entry"><div class="trust-item"><span aria-hidden="true">7</span> Days a week</div></div>
+                    <div class="trust-entry"><div class="trust-item"><span aria-hidden="true">✓</span> Homes and businesses</div></div>
+                </div>
+                <div class="trust-copy" aria-hidden="true">
+                    <div class="trust-entry trust-promise"><p>Fast, flexible service.<br><strong>Available 24 hours a day, seven days a week.</strong></p></div>
+                    <div class="trust-entry"><div class="trust-item"><span>✓</span> Ottawa &amp; Gatineau</div></div>
+                    <div class="trust-entry"><div class="trust-item"><span>7</span> Days a week</div></div>
+                    <div class="trust-entry"><div class="trust-item"><span>✓</span> Homes and businesses</div></div>
+                </div>
+            </div>
         </section>
 
         <section class="services-section page-shell" id="services">

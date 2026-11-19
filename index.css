@@ -454,25 +454,74 @@ h3 {
 }
 
 .trust-bar {
+    width: 100%;
+    overflow: hidden;
+    padding-block: 22px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 18% 50%, rgb(255 158 207 / 18%), transparent 30%),
+        radial-gradient(ellipse at 82% 50%, rgb(46 158 79 / 15%), transparent 28%),
+        linear-gradient(110deg, #0F2A6B 0%, #12377E 55%, #081D50 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.trust-bar:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: -4px;
+}
+
+.trust-track {
     display: flex;
-    min-height: 106px;
+    width: max-content;
+    will-change: transform;
+    animation: trust-marquee 28s linear infinite;
+}
+
+.trust-bar:hover .trust-track,
+.trust-bar:focus .trust-track {
+    animation-play-state: paused;
+}
+
+.trust-copy {
+    display: flex;
+    flex: 0 0 auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 22px;
-    padding: 18px 0;
-    border-top: 1px solid rgb(1 58 138 / 10%);
-    border-bottom: 1px solid rgb(1 58 138 / 10%);
+    gap: 56px;
+    padding-right: 56px;
 }
 
-.trust-bar > p {
+.trust-entry {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0;
+}
+
+.trust-entry::after {
+    flex: 0 0 auto;
+    color: var(--pink);
+    font-size: 1rem;
+    line-height: 1;
+    text-shadow: 0 0 12px rgb(255 158 207 / 70%);
+    content: "✦";
+}
+
+.trust-entry:nth-child(even)::after {
+    color: #8FE2A0;
+    text-shadow: 0 0 12px rgb(143 226 160 / 65%);
+}
+
+.trust-promise p {
     margin: 0;
-    color: #7b8490;
-    font-size: 0.76rem;
-    line-height: 1.6;
+    color: rgb(255 255 255 / 75%);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
 }
 
-.trust-bar > p strong {
-    color: var(--ink);
+.trust-promise p strong {
+    color: #fff;
     font-weight: 700;
 }
 
@@ -480,8 +529,8 @@ h3 {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #526174;
-    font-size: 0.75rem;
+    color: rgb(255 255 255 / 75%);
+    font-size: 1rem;
     font-weight: 600;
 }
 
@@ -490,20 +539,68 @@ h3 {
     width: 34px;
     height: 34px;
     place-items: center;
-    border: 1px solid rgb(1 58 138 / 15%);
     border-radius: 50%;
-    color: var(--navy);
-    background: transparent;
+    color: #fff;
+    background: var(--pink);
     font-size: 0.68rem;
     font-weight: 700;
 }
 
-.trust-item:nth-of-type(2) > span {
-    color: var(--ink);
+@media (max-width: 640px) {
+    .trust-bar {
+        padding-block: 18px;
+    }
+
+    .trust-copy {
+        gap: 32px;
+        padding-right: 32px;
+    }
+
+    .trust-promise p,
+    .trust-item {
+        font-size: 15px;
+    }
+
+    .trust-item > span {
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+    }
 }
 
-.trust-item:nth-of-type(3) > span {
-    color: var(--navy);
+@keyframes trust-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trust-bar {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .trust-track {
+        width: 100%;
+        animation: none;
+        transform: none;
+        will-change: auto;
+    }
+
+    .trust-copy[aria-hidden="true"] {
+        display: none;
+    }
+
+    .trust-copy {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px 32px;
+        width: 100%;
+        padding: 0 24px;
+    }
+
+    .trust-entry {
+        gap: 32px;
+    }
 }
 
 .services-section {
@@ -985,14 +1082,6 @@ h3 {
         height: 385px;
     }
 
-    .trust-bar {
-        flex-wrap: wrap;
-    }
-
-    .trust-bar > p {
-        width: 100%;
-    }
-
     .how-section {
         gap: 42px;
     }
@@ -1109,32 +1198,6 @@ h3 {
 
     .clean-card small {
         font-size: 0.58rem;
-    }
-
-    .trust-bar {
-        align-items: flex-start;
-        gap: 15px 10px;
-        padding-block: 21px;
-    }
-
-    .trust-bar > p {
-        margin-bottom: 3px;
-    }
-
-    .trust-item {
-        width: calc(50% - 5px);
-        gap: 8px;
-        font-size: 0.69rem;
-    }
-
-    .trust-item:last-child {
-        width: 100%;
-    }
-
-    .trust-item > span {
-        width: 30px;
-        height: 30px;
-        flex: 0 0 30px;
     }
 
     .services-section {
