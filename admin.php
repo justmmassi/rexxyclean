@@ -227,6 +227,7 @@ $csrf_token = new_csrf_token();
     <meta name="robots" content="noindex, nofollow">
     <title>Booking dashboard — Bexxy Care and Clean</title>
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="mobile.css?v=1">
 </head>
 <body>
     <header class="site-header">
